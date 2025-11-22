@@ -1,0 +1,49 @@
+{
+  "name": "cloudsync-api-documentation",
+  "version": "2.0.0",
+  "description": "Technical documentation presentation for CloudSync API using Marp",
+  "author": {
+    "name": "Technical Writing Team",
+    "email": "23f2001849@ds.study.iitm.ac.in"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/23f2001849/cloudsync-docs"
+  },
+  "scripts": {
+    "start": "marp --server --watch slides.md",
+    "build": "npm run build:html && npm run build:pdf && npm run build:pptx",
+    "build:html": "marp slides.md --html --theme-set cloudsync-theme.css -o dist/index.html",
+    "build:pdf": "marp slides.md --pdf --allow-local-files --theme-set cloudsync-theme.css -o dist/cloudsync-api-docs.pdf",
+    "build:pptx": "marp slides.md --pptx --theme-set cloudsync-theme.css -o dist/cloudsync-api-docs.pptx",
+    "build:images": "marp slides.md --images png --theme-set cloudsync-theme.css -o dist/images/",
+    "preview": "marp --preview slides.md",
+    "watch": "marp --watch slides.md",
+    "serve": "npx serve dist",
+    "clean": "rm -rf dist",
+    "docker": "docker run --rm -v $PWD:/home/marp/app/ -e LANG=$LANG marpteam/marp-cli slides.md --html",
+    "lint": "markdownlint slides.md",
+    "format": "prettier --write slides.md README.md"
+  },
+  "dependencies": {
+    "@marp-team/marp-core": "^3.9.0"
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "^3.4.0",
+    "markdownlint-cli": "^0.37.0",
+    "prettier": "^3.1.0",
+    "serve": "^14.2.1"
+  },
+  "keywords": [
+    "marp",
+    "presentation",
+    "documentation",
+    "api",
+    "markdown",
+    "slides"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

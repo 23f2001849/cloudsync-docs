@@ -1,0 +1,44 @@
+# Marp Configuration File
+# This file configures Marp CLI for generating presentations
+
+# Enable Marp
+marp: true
+
+# Theme settings
+theme: cloudsync
+themeSet: 
+  - ./cloudsync-theme.css
+
+# Enable HTML tags
+html: true
+
+# Enable math typesetting (KaTeX/MathJax)
+math: mathjax
+
+# Default options
+options:
+  # PDF export settings
+  pdf:
+    format: A4
+    margin: 0mm
+    printBackground: true
+    preferCSSPageSize: true
+    displayHeaderFooter: false
+    
+  # HTML export settings
+  html:
+    lang: en
+    
+  # PPTX export settings (if using Marp CLI)
+  pptx:
+    notesSeparator: "---"
+
+# Watch mode settings
+watch: true
+
+# Server settings for preview
+server:
+  port: 8080
+  
+# Allow local files
+allowLocalFiles: true

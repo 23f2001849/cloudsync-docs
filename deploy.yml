@@ -1,0 +1,91 @@
+name: Build and Deploy Marp Presentation
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+    
+    - name: Install dependencies
+      run: |
+        npm ci
+        npm install -g @marp-team/marp-cli
+    
+    - name: Build presentations
+      run: |
+        mkdir -p dist
+        # Build HTML version
+        marp slides.md \
+          --html \
+          --theme-set cloudsync-theme.css \
+          -o dist/index.html
+        
+        # Build PDF version
+        marp slides.md \
+          --pdf \
+          --allow-local-files \
+          --theme-set cloudsync-theme.css \
+          -o dist/cloudsync-api-docs.pdf
+        
+        # Build PPTX version
+        marp slides.md \
+          --pptx \
+          --theme-set cloudsync-theme.css \
+          -o dist/cloudsync-api-docs.pptx
+        
+        # Copy theme file
+        cp cloudsync-theme.css dist/
+    
+    - name: Upload artifacts
+      uses: actions/upload-artifact@v3
+      with:
+        name: presentation-files
+        path: dist/
+    
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    
+    steps:
+    - name: Download artifacts
+      uses: actions/download-artifact@v3
+      with:
+        name: presentation-files
+        path: dist/
+    
+    - name: Setup Pages
+      uses: actions/configure-pages@v4
+    
+    - name: Upload to GitHub Pages
+      uses: actions/upload-pages-artifact@v3
+      with:
+        path: dist/
+    
+    - name: Deploy to GitHub Pages
+      id: deployment
+      uses: actions/deploy-pages@v4
